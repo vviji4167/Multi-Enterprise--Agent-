@@ -6,10 +6,12 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from tavily import TavilyClient
 from langchain_core.tools import tool
 from src.logger import get_logger
+from langchain_groq import ChatGroq
 import psycopg2
 logger=get_logger("tools")
 embeddings=HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 tavily=TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
+llm=ChatGroq(model="openai/gpt-oss-120b",temperature=0,api_key=os.getenv("GROQ_API_KEY"))
 
 @tool
 def pdf_tool(query :str) -> str:
@@ -26,23 +28,26 @@ def pdf_tool(query :str) -> str:
 
 @tool
 def sql_tool(query :str) -> str:
-     """Run sql query on database and return results.""" 
+     """Query employee information from the supabase database.""" 
      conn=None
      try:
-        b
         conn=psycopg2.connect(host=os.getenv("DB_HOST"),port=os.getenv("DB_PORT","5432") ,dbname=os.getenv("DB_NAME", "postgres") , user=os.getenv("DB_USER") ,password=os.getenv("DB_PASSWORD"),sslmode="require",ssl_min_protocol_version="TLSv1.2")
         cur=conn.cursor()
-        cur.execute("SELECT name,salary,department from employees LIMIT 5")
-        employes=cur.fetchall()
-        cur.execute("SELECT customer,amount,status from invoices LIMIT 5")
-        invoices=cur.fetchall()
+        sql=llm.invoke(f"genrate a PostgresSQL SELECT query for public.employees table."
+        f"available columns:employee_id, name, email,salary,department"
+        f"Use only this columns and this table"
+        f"Question:{query}. return only sql").content.strip().replace("```sql","").replace("```","").strip()
+        sql=sql.rstrip(";").strip()
+        if not sql.upper().startswith("SELECT") or ";" in sql:
+            return "invalid query"
+        
+        cur.execute(sql)
+        result=cur.fetchall()
         cur.close()
-        if not employes and not invoices:
-            return "database connected.but no data found in employes and invoices"
-        return f"employes:{employes}\n invoices:{invoices}"
+        return str(result)           
      except Exception as e:
         logger.error(f"sql faild:{e}|{traceback.format_exc()}") 
-        return "sql failed"
+        return f"sql failed: {e}"
      finally:
         if conn:
             conn.close()    

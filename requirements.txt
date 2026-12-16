@@ -14,8 +14,6 @@ pypdf
 docx2txt
 fastapi
 uvicorn
-langgraph-checkpoint-redis
 langchain-chroma
-redis
 pydantic
 python-dotenv

@@ -1,8 +1,10 @@
 __pycache__/
 *.pyc
 .env
-documents/
+documents/*
+!documents/.gitkeep
 .venv
 venv/
 *.pdf
 .vscode/
+chroma_db/
