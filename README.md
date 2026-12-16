@@ -1,6 +1,6 @@
 ## Enterprise Multi AI Agent
 A multi-agent system with a Router which decides the agent.
-It can answer quries using PDF documents, web search, and SQL databases.
+It can answer queries using PDF documents, web search, and SQL databases.
 ## Features
 - Router Agent-decides which agent to use
 - PDF Agent-answers from your pdf documents
@@ -61,12 +61,12 @@ Groq(llama-3.3-70b-versatile)
 3. place your PDF,DOCX and TXT files inside the 'documents/' folder    
 4.ingest documents into chromaDB:
   'python -m src.ingest'
-5.RunFastAPI:
+5.Run FastAPI:
   'uvicorn app:app'
-6.Run with doocker:
+6.Run with Doocker:
    docker compose up --build  
 
 ## API Usage
 run the server and open:
 (http://localhost:8000/docs)
-test your ai agent useing the swagger ui
+test your ai agent using the swagger ui
