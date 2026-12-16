@@ -1,6 +1,6 @@
 ## Enterprise Multi AI Agent
 A multi-agent system with a Router which decides the agent.
-It can answer from pdf,web,sql.
+It can answer quries using PDF documents, web search, and SQL databases.
 ## Features
 - Router Agent-decides which agent to use
 - PDF Agent-answers from your pdf documents
@@ -58,15 +58,15 @@ Groq(llama-3.3-70b-versatile)
   DB_PASSWORD=your password
   REDIS_URL=redis://localhost:6379/0
   ```
-3. put your pdf,doc and txt files inside the documents folder    
+3. place your PDF,DOCX and TXT files inside the 'documents/' folder    
 4.ingest documents into chromaDB:
-  python -m src.ingest
+  'python -m src.ingest'
 5.RunFastAPI:
-uvicorn app:app
+  'uvicorn app:app'
 6.Run with doocker:
-docker compose up --build  
+   docker compose up --build  
 
-## API U sage
+## API Usage
 run the server and open:
 (http://localhost:8000/docs)
 test your ai agent useing the swagger ui
