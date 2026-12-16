@@ -7,6 +7,7 @@ It can answer queries using PDF documents, web search, and SQL databases.
 - WEB Agent-answers from internet search
 - SQL Agent- answers from database
 ## Project structure
+```
 multi-agent\
 -documents/    # Put your pdf/txt/docx here
  -src/
@@ -24,7 +25,8 @@ app.py
 docker-compose.yml
 Dockerfile
 README.md
-requirements.txt    
+requirements.txt 
+```   
 
 ## Tech stack
 ### Language
@@ -46,6 +48,7 @@ Groq(llama-3.3-70b-versatile)
  1. install dependencies:
     ```bash
     pip install -r requirements.txt
+    ```
 2. Create `.env` file:
 ```env   
   TAVILY_API_KEY=your_key_here
@@ -63,7 +66,7 @@ Groq(llama-3.3-70b-versatile)
   'python -m src.ingest'
 5.Run FastAPI:
   'uvicorn app:app'
-6.Run with Doocker:
+6.Run with Docker:
    docker compose up --build  
 
 ## API Usage
