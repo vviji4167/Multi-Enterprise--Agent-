@@ -19,7 +19,7 @@ def chat(req:ChatRequest):
     try:
         config={"configurable":{"thread_id":req.thread_id}}
         result=graph.invoke({"messages":[HumanMessage(content=req.question)]},config=config)
-        return{"answer": result["messages"][-1].content,"route":"multiagent"} 
+        return{"answer": result["messages"][-1].content,"route":result["messages"][-1].name} 
     except Exception as e:
         print(f"error:{e}")
         return{"answer": f"sorry,error:{str(e)}","router":"error"}

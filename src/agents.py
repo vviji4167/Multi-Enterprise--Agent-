@@ -26,7 +26,7 @@ def pdf_agent(state:AgentState):
     context=pdf_tool.invoke(q)
     system="you are a pdf ecpert.answer only from context.if not found say not found.do not guess answer" 
     ans=llm.invoke(f"{system}\ncontext: {context}\nquestion={q}").content
-    return {"messages": [AIMessage(content=ans)]}
+    return {"messages": [AIMessage(content=ans, name="pdf agent")]}
 #SQL AGENT
 def sql_agent(state:AgentState):
     q=state["messages"][-1].content
@@ -34,7 +34,7 @@ def sql_agent(state:AgentState):
     result=get_sql.invoke(q)
     system="you are a sql expert.answer only from database result.show in table"
     ans=llm.invoke(f"{system}\nDATA:{result}\nQUESTION:{q}").content
-    return {"messages": [AIMessage(content=ans)]}
+    return {"messages": [AIMessage(content=ans, name="sql agent")]}
 #web agent
 def web_agent(state:AgentState):
     q=state["messages"][-1].content
@@ -42,7 +42,7 @@ def web_agent(state:AgentState):
     result=get_web_tool.invoke(q)
     system="you are a web expert.nswer only from web result. give only latest info"
     ans=llm.invoke(f"{system}\nresult:{result}\nquestion{q}").content
-    return {"messages":[AIMessage(content=ans)]}    
+    return {"messages":[AIMessage(content=ans, name="web agent")]}    
 
 
 

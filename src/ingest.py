@@ -29,8 +29,12 @@ def ingest():
             print(f"failed file{file}:{e}")
     try:
         chunks=RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50).split_documents(all_doc)
+        if not chunks:
+            print(f"no documents found,nothing changed")
         print(f"total chunks: {len(chunks)}")
         db=Chroma.from_documents(chunks,embedding=embedding,persist_directory="chroma_db")
+        db.reset_collection()
+        db.add_documents(chunks)
         print(f"done files embedded")
     except Exception as e:
             print(f"ingest failed:{e}")
