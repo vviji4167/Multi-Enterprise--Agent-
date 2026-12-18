@@ -8,9 +8,10 @@ It can answer queries using PDF documents, web search, and SQL databases.
 - SQL Agent- answers from database
 
 ## Architecture
-```
+  ```mermaid
+flowerchart TD  
 A [User question] --> B[FastAPI /chat]
-B --> c{Router}
+B --> C{Router}
 C -->|documents| D [PDF Agent]
 C -->|database| E [SQL Agent]
 C -->|real -time info| F [Web Agent]
@@ -89,7 +90,7 @@ test your ai agent using the swagger ui
 ## screenshots
 ### PDF Agent
 ![PDF Agent](screenshots/PDF.png)
-### Web Agent
+### SQL Agent
 ![SQL agent](screenshots/SQL.png)
-### SQL agent
+### WEB agent
 ![Web Agent](screenshots/WEB.png)

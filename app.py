@@ -22,7 +22,7 @@ def chat(req:ChatRequest):
         return{"answer": result["messages"][-1].content,"route":result["messages"][-1].name} 
     except Exception as e:
         print(f"error:{e}")
-        return{"answer": f"sorry,error:{str(e)}","router":"error"}
+        return{"answer": f"sorry,error:{str(e)}","route":"error"}
    
 
 
