@@ -8,7 +8,7 @@ It can answer queries using PDF documents, web search, and SQL databases.
 - SQL Agent- answers from database
 
 ## Architecture
-  ```mermaid
+```mermaid
 flowerchart TD  
 A [User question] --> B[FastAPI /chat]
 B --> C{Router}
