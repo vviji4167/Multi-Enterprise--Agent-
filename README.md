@@ -9,7 +9,7 @@ It can answer queries using PDF documents, web search, and SQL databases.
 
 ## Architecture
 ```mermaid
-flowerchart TD  
+flowchart TD  
 A [User question] --> B[FastAPI /chat]
 B --> C{Router}
 C -->|documents| D [PDF Agent]
