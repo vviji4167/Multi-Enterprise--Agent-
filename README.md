@@ -10,14 +10,14 @@ It can answer queries using PDF documents, web search, and SQL databases.
 ## Architecture
 ```mermaid
 flowchart TD  
-A [User question] --> B[FastAPI /chat]
+A[User question] --> B[FastAPI /chat]
 B --> C{Router}
-C -->|documents| D [PDF Agent]
-C -->|database| E [SQL Agent]
-C -->|real -time info| F [Web Agent]
+C -->|documents| D[PDF Agent]
+C -->|database| E[SQL Agent]
+C -->|real-time info| F[Web Agent]
 D -->G[(ChromaDB)]
 E -->H[(PostgreSQL)]
-F -->I[(Tavily)]
+F -->I[Tavily]
 ```
 ## Project structure
 ```
